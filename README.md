@@ -80,7 +80,7 @@ require("ts-forge").setup({
 
 1. **Fetch** — shallow-clones a single commit from the grammar repo
 2. **Build** — compiles with `tree-sitter build` (handles C/C++ scanners and platform flags)
-3. **Queries** — copies `.scm` query files from the grammar repo to the install directory. For parsers that declare `inherits`, the `; inherits: <lang>` directive is prepended automatically. For parsers bundled with Neovim, both the parser and queries are skipped entirely.
+3. **Queries** — copies `.scm` query files from the grammar repo to the install directory. For parsers that declare `inherits`, the `; inherits: <lang>` directive is prepended automatically. For parsers bundled with Neovim, both the parser and queries are skipped entirely. Queries written for the tree-sitter CLI may use its `#is? local` and `#is-not? local` predicates; ts-forge registers both, treating no capture as local, since Neovim tracks no scopes for them.
 4. **Track** — records the installed revision and query status to skip unnecessary reinstalls
 
 Install state is tracked per-parser in `<install_dir>/parser-info/<lang>.revision`. This file records the pinned revision and whether queries were copied, enabling integrity checks: if the `.so` or query files are deleted, the next install restores them.
